@@ -42,7 +42,6 @@ $status = isset( $_GET['contact'] ) ? sanitize_key( wp_unslash( $_GET['contact']
                 <?php dandt_icon( 'map-pin' ); ?>
                 <div>
                     <strong><?php esc_html_e( 'Address', 'dandt-theme' ); ?></strong><br>
-                    <?php /* CONFIRM: the old site showed two different addresses on About vs Contact. This is the fuller one (with postcode); please verify before launch. */ ?>
                     <?php foreach ( $dandt['address_lines'] as $line ) : ?>
                         <?php echo esc_html( $line ); ?><br>
                     <?php endforeach; ?>
