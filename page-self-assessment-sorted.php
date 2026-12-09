@@ -126,20 +126,41 @@ get_header();
 
 <section class="dandt-section-tight">
     <div class="dandt-container">
-        <div class="dandt-sa-price-card dandt-reveal">
-            <div class="dandt-sa-price-card-figure">
-                <span class="dandt-sa-price-card-amount">£149</span>
-                <span class="dandt-body"><?php esc_html_e( 'one fixed fee, nothing hidden', 'dandt-theme' ); ?></span>
-            </div>
-            <ul class="dandt-feature-list">
-                <li><?php dandt_icon( 'check' ); ?> <span><?php esc_html_e( 'Self Assessment prepared and filed directly with HMRC', 'dandt-theme' ); ?></span></li>
-                <li><?php dandt_icon( 'check' ); ?> <span><?php esc_html_e( 'Direct access to your accountant - no call centres, no chasing', 'dandt-theme' ); ?></span></li>
-                <li><?php dandt_icon( 'check' ); ?> <span><?php esc_html_e( "We tell you what you owe within 48 hours of getting your numbers", 'dandt-theme' ); ?></span></li>
-                <li><?php dandt_icon( 'check' ); ?> <span><?php esc_html_e( 'Plain English explanation of your return - no tax jargon', 'dandt-theme' ); ?></span></li>
-                <li><?php dandt_icon( 'check' ); ?> <span><?php esc_html_e( 'Free initial consultation, no obligation', 'dandt-theme' ); ?></span></li>
-            </ul>
-            <a class="dandt-btn dandt-btn-primary" href="<?php echo esc_url( home_url( '/book-a-consultation/' ) ); ?>"><?php esc_html_e( 'Book a Free Consultation', 'dandt-theme' ); ?></a>
+        <div class="dandt-section-head dandt-reveal">
+            <h2 class="dandt-h2"><?php esc_html_e( 'Fixed-fee pricing', 'dandt-theme' ); ?></h2>
+            <p class="dandt-body"><?php esc_html_e( 'Most Self Assessments are straightforward and fall under our £149 fee. A smaller number of more complex situations fall under £299 instead.', 'dandt-theme' ); ?></p>
         </div>
+        <div class="dandt-sa-pricing-grid">
+            <div class="dandt-sa-price-card dandt-reveal">
+                <p class="dandt-sa-price-card-badge"><?php esc_html_e( 'Most Common', 'dandt-theme' ); ?></p>
+                <div class="dandt-sa-price-card-figure">
+                    <span class="dandt-sa-price-card-amount">£149</span>
+                    <span class="dandt-body"><?php esc_html_e( 'Standard Self Assessment', 'dandt-theme' ); ?></span>
+                </div>
+                <ul class="dandt-feature-list">
+                    <li><?php dandt_icon( 'check' ); ?> <span><?php esc_html_e( 'One income source - employed, sole trader, or a single rental property', 'dandt-theme' ); ?></span></li>
+                    <li><?php dandt_icon( 'check' ); ?> <span><?php esc_html_e( 'Self Assessment prepared and filed directly with HMRC', 'dandt-theme' ); ?></span></li>
+                    <li><?php dandt_icon( 'check' ); ?> <span><?php esc_html_e( 'Direct access to your accountant - no call centres, no chasing', 'dandt-theme' ); ?></span></li>
+                    <li><?php dandt_icon( 'check' ); ?> <span><?php esc_html_e( 'Plain English explanation of your return - no tax jargon', 'dandt-theme' ); ?></span></li>
+                </ul>
+                <a class="dandt-btn dandt-btn-primary" href="<?php echo esc_url( home_url( '/book-a-consultation/' ) ); ?>"><?php esc_html_e( 'Book a Free Consultation', 'dandt-theme' ); ?></a>
+            </div>
+            <div class="dandt-sa-price-card dandt-reveal">
+                <p class="dandt-sa-price-card-badge"><?php esc_html_e( 'For Complex Accounts', 'dandt-theme' ); ?></p>
+                <div class="dandt-sa-price-card-figure">
+                    <span class="dandt-sa-price-card-amount">£299</span>
+                    <span class="dandt-body"><?php esc_html_e( 'Complex Self Assessment', 'dandt-theme' ); ?></span>
+                </div>
+                <ul class="dandt-feature-list">
+                    <li><?php dandt_icon( 'check' ); ?> <span><?php esc_html_e( 'Multiple income sources, properties, or capital gains', 'dandt-theme' ); ?></span></li>
+                    <li><?php dandt_icon( 'check' ); ?> <span><?php esc_html_e( 'High-earner and dividend tax calculations included', 'dandt-theme' ); ?></span></li>
+                    <li><?php dandt_icon( 'check' ); ?> <span><?php esc_html_e( 'Self Assessment prepared and filed directly with HMRC', 'dandt-theme' ); ?></span></li>
+                    <li><?php dandt_icon( 'check' ); ?> <span><?php esc_html_e( 'Direct access to your accountant - no call centres, no chasing', 'dandt-theme' ); ?></span></li>
+                </ul>
+                <a class="dandt-btn dandt-btn-outline" href="<?php echo esc_url( home_url( '/book-a-consultation/' ) ); ?>"><?php esc_html_e( 'Book a Free Consultation', 'dandt-theme' ); ?></a>
+            </div>
+        </div>
+        <p class="dandt-sa-price-note"><?php esc_html_e( "Which fee applies is confirmed after a free initial assessment of your situation - we'll tell you upfront before any work starts. This fixed-fee offer is available for a limited time.", 'dandt-theme' ); ?></p>
     </div>
 </section>
 
