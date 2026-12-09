@@ -74,6 +74,31 @@ $dandt = dandt_business_details();
 
 <div class="dandt-brand-bar" aria-hidden="true"></div>
 
+<?php if ( dandt_show_self_assessment_banner() ) : ?>
+    <?php
+    /*
+     * Dismissal is keyed by deadline year (via data-sa-banner-key below),
+     * not a fixed string - so dismissing this year's banner doesn't
+     * silently suppress next year's, the way a flat localStorage key would.
+     */
+    ?>
+    <div class="dandt-sa-banner" id="dandt-sa-banner" data-sa-banner-key="dandt-sa-banner-dismissed-<?php echo esc_attr( dandt_self_assessment_deadline()->format( 'Y' ) ); ?>">
+        <div class="dandt-container dandt-sa-banner-inner">
+            <p class="dandt-sa-banner-text">
+                <strong><?php esc_html_e( 'Self Assessment deadline approaching', 'dandt-theme' ); ?></strong>
+                <?php esc_html_e( '- fixed fee from £149, subject to a free initial assessment.', 'dandt-theme' ); ?>
+            </p>
+            <a class="dandt-sa-banner-link" href="<?php echo esc_url( home_url( '/self-assessment-sorted/' ) ); ?>">
+                <?php esc_html_e( 'See the offer', 'dandt-theme' ); ?>
+                <?php dandt_icon( 'chevron-right' ); ?>
+            </a>
+            <button class="dandt-sa-banner-close" id="dandt-sa-banner-close" aria-label="<?php esc_attr_e( 'Dismiss', 'dandt-theme' ); ?>">
+                <?php dandt_icon( 'close', 'dandt-sa-banner-close-icon' ); ?>
+            </button>
+        </div>
+    </div>
+<?php endif; ?>
+
 <header class="dandt-header" id="dandt-header">
     <div class="dandt-container dandt-header-inner">
         <a class="dandt-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">

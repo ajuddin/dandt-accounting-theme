@@ -263,6 +263,51 @@ h1, h2, h3, h4, p { margin: 0; }
     background: linear-gradient(90deg, var(--brand-blue), var(--accent));
 }
 
+/* Sitewide Self Assessment deadline banner - amber highlight reserved for
+   exactly this kind of rare, time-boxed urgency note (see design tokens). */
+.dandt-sa-banner {
+    background: color-mix(in srgb, var(--highlight) 15%, var(--surface));
+    border-bottom: 1px solid color-mix(in srgb, var(--highlight) 45%, var(--border));
+}
+.dandt-sa-banner-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 0.65rem 2.5rem 0.65rem 1.5rem;
+    position: relative;
+    text-align: center;
+}
+.dandt-sa-banner-text { font-size: 0.9rem; }
+.dandt-sa-banner-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--accent-ink);
+    white-space: nowrap;
+}
+.dandt-sa-banner-link svg { width: 16px; height: 16px; }
+.dandt-sa-banner-close {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: transparent;
+}
+.dandt-sa-banner-close:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.dandt-sa-banner-close-icon { width: 14px; height: 14px; color: var(--ink-soft); stroke-width: 2; }
+.dandt-sa-banner.is-dismissed { display: none; }
+
 .dandt-header {
     position: sticky;
     top: 0;

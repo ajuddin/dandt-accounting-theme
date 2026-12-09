@@ -62,6 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initPackageFinder();
     initContactBar();
+    initSaBanner();
 });
 
 /**
@@ -85,6 +86,30 @@ function initContactBar() {
     closeBtn.addEventListener('click', () => {
         widget.classList.add('is-dismissed');
         localStorage.setItem(STORAGE_KEY, '1');
+    });
+}
+
+/**
+ * Sitewide Self Assessment deadline banner. Same dismiss-to-localStorage
+ * pattern as the contact bar, but keyed by deadline year (passed in via
+ * data-sa-banner-key from header.php) rather than a fixed string - so
+ * dismissing this year's banner doesn't suppress next year's run too.
+ */
+function initSaBanner() {
+    const banner = document.getElementById('dandt-sa-banner');
+    const closeBtn = document.getElementById('dandt-sa-banner-close');
+    if (!banner || !closeBtn) return;
+
+    const storageKey = banner.dataset.saBannerKey;
+
+    if (localStorage.getItem(storageKey) === '1') {
+        banner.classList.add('is-dismissed');
+        return;
+    }
+
+    closeBtn.addEventListener('click', () => {
+        banner.classList.add('is-dismissed');
+        localStorage.setItem(storageKey, '1');
     });
 }
 

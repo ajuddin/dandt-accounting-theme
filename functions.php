@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * after the header rework - four CSS-touching commits shipped after the
  * version was last bumped.)
  */
-define( 'DANDT_VERSION', '1.21.0' );
+define( 'DANDT_VERSION', '1.22.0' );
 
 /**
  * Theme setup: menus, image sizes, title-tag support.
@@ -94,6 +94,39 @@ function dandt_business_details() {
         ),
         'hours'         => '9:00am - 5:00pm, Monday to Friday',
     );
+}
+
+/**
+ * The next 31 January Self Assessment deadline, rolled forward a year once
+ * it's passed. Shared between the sitewide announcement bar below and the
+ * Self Assessment landing page's own countdown, so the two can never drift
+ * out of sync with each other.
+ *
+ * @return DateTime
+ */
+function dandt_self_assessment_deadline() {
+    $now      = current_datetime();
+    $deadline = new DateTime( $now->format( 'Y' ) . '-01-31 23:59:59', wp_timezone() );
+    if ( $now > $deadline ) {
+        $deadline->modify( '+1 year' );
+    }
+    return $deadline;
+}
+
+/**
+ * Whether the sitewide Self Assessment banner should show: only within the
+ * run-up to the deadline (not for the ten-odd months after it's just
+ * passed, when "deadline approaching" would read as stale), and never on
+ * the landing page itself, which already leads with this same message.
+ *
+ * @return bool
+ */
+function dandt_show_self_assessment_banner() {
+    if ( is_page( 'self-assessment-sorted' ) ) {
+        return false;
+    }
+    $days_remaining = ( dandt_self_assessment_deadline()->getTimestamp() - current_datetime()->getTimestamp() ) / DAY_IN_SECONDS;
+    return $days_remaining <= 60;
 }
 
 /**

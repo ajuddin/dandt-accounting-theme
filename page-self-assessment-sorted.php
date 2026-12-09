@@ -25,15 +25,7 @@ add_action(
 $dandt           = dandt_business_details();
 $whatsapp_number = ltrim( $dandt['phone_href'], '+' );
 
-/*
- * Next 31 January deadline, rolled forward a year once it's passed, so this
- * never needs a manual date edit.
- */
-$dandt_now      = current_datetime();
-$dandt_deadline = new DateTime( $dandt_now->format( 'Y' ) . '-01-31 23:59:59', wp_timezone() );
-if ( $dandt_now > $dandt_deadline ) {
-    $dandt_deadline->modify( '+1 year' );
-}
+$dandt_deadline = dandt_self_assessment_deadline();
 
 $dandt_faqs = array(
     array(
