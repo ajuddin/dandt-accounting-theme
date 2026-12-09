@@ -35,6 +35,21 @@ $calendly_url = 'https://calendly.com/dandtaccauk/30min';
                 style="min-width:320px;height:750px;"
             ></div>
             <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+            <script>
+                /*
+                 * Calendly is embedded inline, not a separate thank-you page, so the
+                 * booking conversion fires off its postMessage event rather than a
+                 * page load - a page-load trigger here would count every visitor who
+                 * merely viewed the widget, not just the ones who actually booked.
+                 */
+                window.addEventListener('message', function (e) {
+                    if (e.origin !== 'https://calendly.com') return;
+                    if (!e.data || e.data.event !== 'calendly.event_scheduled') return;
+                    if (typeof gtag === 'function') {
+                        gtag('event', 'conversion', { send_to: 'AW-18586864708/liYECMnfycgdEMSY9J5F' });
+                    }
+                });
+            </script>
         </div>
     </div>
 </section>

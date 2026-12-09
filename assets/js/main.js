@@ -1,4 +1,20 @@
 /**
+ * Google Ads conversion tracking: phone and WhatsApp clicks, sitewide.
+ * Delegated on document since these links appear in the header, footer,
+ * and floating contact bar alike.
+ */
+document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link || typeof gtag !== 'function') return;
+
+    if (link.href.startsWith('tel:')) {
+        gtag('event', 'conversion', { send_to: 'AW-18586864708/Nq-qCM7OycgdEMSY9J5F' });
+    } else if (link.href.includes('wa.me')) {
+        gtag('event', 'conversion', { send_to: 'AW-18586864708/_FY3CNHOycgdEMSY9J5F' });
+    }
+});
+
+/**
  * Mobile nav toggle, scroll-reveal, and service-page heading anchors.
  *
  * No framework. Scroll-reveal uses IntersectionObserver rather than a

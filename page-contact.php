@@ -61,6 +61,11 @@ $status = isset( $_GET['contact'] ) ? sanitize_key( wp_unslash( $_GET['contact']
                 <p class="dandt-form-status is-success" role="status">
                     <?php esc_html_e( 'Thank you - your message has been sent. We will be in touch as soon as we can.', 'dandt-theme' ); ?>
                 </p>
+                <script>
+                    if (typeof gtag === 'function') {
+                        gtag('event', 'conversion', { send_to: 'AW-18586864708/sdZSCNTOycgdEMSY9J5F' });
+                    }
+                </script>
             <?php elseif ( 'error' === $status ) : ?>
                 <p class="dandt-form-status is-error" role="alert">
                     <?php esc_html_e( 'Something went wrong sending your message. Please try again, or email us directly.', 'dandt-theme' ); ?>

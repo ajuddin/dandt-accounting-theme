@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * after the header rework - four CSS-touching commits shipped after the
  * version was last bumped.)
  */
-define( 'DANDT_VERSION', '1.18.0' );
+define( 'DANDT_VERSION', '1.19.0' );
 
 /**
  * Theme setup: menus, image sizes, title-tag support.
@@ -53,6 +53,26 @@ function dandt_enqueue_assets() {
     wp_enqueue_script( 'dandt-main', get_theme_file_uri( '/assets/js/main.js' ), array(), DANDT_VERSION, true );
 }
 add_action( 'wp_enqueue_scripts', 'dandt_enqueue_assets' );
+
+/**
+ * Google Ads conversion tracking for the Self Assessment campaign
+ * (Dec 2026). Base tag only - individual conversion events are fired
+ * inline where each one actually happens (see assets/js/main.js for
+ * phone/WhatsApp clicks, page-book-a-consultation.php for bookings, and
+ * page-contact.php for form submissions).
+ */
+function dandt_google_ads_tag() {
+    ?>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18586864708"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'AW-18586864708');
+    </script>
+    <?php
+}
+add_action( 'wp_head', 'dandt_google_ads_tag' );
 
 /**
  * The firm's core contact details, used sitewide (header, footer, contact
