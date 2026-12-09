@@ -1662,4 +1662,84 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 .dandt-pf-result-card h4 { margin-bottom: 0.4rem; }
 .dandt-pf-result-card p { color: var(--ink-soft); font-size: 0.92rem; margin-bottom: 0.75rem; }
+
+/* ==========================================================================
+   Self Assessment landing page (Google Ads, Dec 2026)
+   ========================================================================== */
+
+.dandt-sa-deadline {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    background: color-mix(in srgb, var(--highlight) 12%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--highlight) 40%, var(--border));
+    border-radius: var(--radius-card);
+    padding: 1.5rem;
+}
+.dandt-sa-deadline-icon { width: 32px; height: 32px; color: var(--accent-ink); flex-shrink: 0; }
+.dandt-sa-deadline-copy { flex: 1 1 320px; }
+.dandt-sa-deadline-label {
+    font-family: var(--font-display);
+    font-weight: 900;
+    margin-bottom: 0.35rem;
+}
+.dandt-sa-countdown { display: flex; gap: 0.75rem; }
+.dandt-sa-countdown-unit {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.6rem 0.85rem;
+    text-align: center;
+    min-width: 56px;
+}
+.dandt-sa-countdown-unit span {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.3rem;
+    color: var(--accent-ink);
+}
+.dandt-sa-countdown-unit small { color: var(--ink-soft); font-size: 0.75rem; }
+
+.dandt-sa-price-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 2rem;
+    max-width: 560px;
+    margin: 0 auto;
+    text-align: center;
+}
+.dandt-sa-price-card > * + * { margin-top: 1.25rem; }
+.dandt-sa-price-card-figure { display: flex; flex-direction: column; gap: 0.25rem; }
+.dandt-sa-price-card-amount {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 3rem;
+    color: var(--accent-ink);
+    line-height: 1;
+}
+.dandt-sa-price-card .dandt-feature-list { text-align: left; }
+.dandt-sa-price-card .dandt-btn { width: 100%; justify-content: center; }
+
+.dandt-sa-faq { display: grid; gap: 0.75rem; max-width: 70ch; }
+.dandt-sa-faq-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+}
+.dandt-sa-faq-item summary {
+    font-weight: 700;
+    cursor: pointer;
+}
+.dandt-sa-faq-item[open] summary { margin-bottom: 0.6rem; }
+.dandt-sa-faq-item p { color: var(--ink-soft); }
+
+@media (max-width: 600px) {
+    .dandt-sa-deadline { flex-direction: column; align-items: flex-start; }
+    .dandt-sa-countdown { align-self: stretch; }
+    .dandt-sa-countdown-unit { flex: 1; }
+}
 .dandt-pf-result-card a { font-weight: 700; color: var(--accent-ink); }
