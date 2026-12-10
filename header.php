@@ -13,7 +13,17 @@ $dandt = dandt_business_details();
 <head>
     <meta charset="<?php bloginfo( 'charset' ); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" href="<?php echo esc_url( get_theme_file_uri( '/assets/favicon.svg' ) ); ?>" type="image/svg+xml">
+    <?php
+    /*
+     * No hardcoded favicon <link> here on purpose. wp_head() below already
+     * outputs the real one (cropped-dt-logo-*.png) from the Site Icon set
+     * in Settings > General - the placeholder assets/favicon.svg this used
+     * to point at (a plain teal square reading "D&T") was front-running it
+     * in <head>, which is why every public page showed that placeholder in
+     * the browser tab while wp-admin, which never includes this file,
+     * correctly showed the real logo throughout.
+     */
+    ?>
 
     <?php
     /*
