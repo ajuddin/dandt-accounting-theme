@@ -83,6 +83,38 @@ function dandt_extract_faqs( $content ) {
 }
 
 /**
+ * Turn a list of extracted FAQs into an FAQPage schema block, or null if
+ * there weren't any - shared by every template that might carry FAQ
+ * blocks, so the schema shape itself is defined in exactly one place.
+ *
+ * @param array<int,array{question:string,answer:string}> $faqs
+ * @return array<string,mixed>|null
+ */
+function dandt_faq_schema_block( $faqs ) {
+    if ( ! $faqs ) {
+        return null;
+    }
+
+    return array(
+        '@context'   => 'https://schema.org',
+        '@type'      => 'FAQPage',
+        'mainEntity' => array_map(
+            function ( $faq ) {
+                return array(
+                    '@type'          => 'Question',
+                    'name'           => $faq['question'],
+                    'acceptedAnswer' => array(
+                        '@type' => 'Answer',
+                        'text'  => $faq['answer'],
+                    ),
+                );
+            },
+            $faqs
+        ),
+    );
+}
+
+/**
  * Build the Service (+ FAQPage, where a page has FAQs) schema for a single
  * service page. Returns a list of JSON-LD blocks rather than one @graph so
  * each can be printed in its own <script> tag.
@@ -106,26 +138,42 @@ function dandt_service_schema( $post ) {
         'areaServed'  => array( 'Essex, UK', 'England, UK' ),
     );
 
-    $faqs = dandt_extract_faqs( $post->post_content );
-    if ( $faqs ) {
-        $blocks[] = array(
-            '@context'   => 'https://schema.org',
-            '@type'      => 'FAQPage',
-            'mainEntity' => array_map(
-                function ( $faq ) {
-                    return array(
-                        '@type'          => 'Question',
-                        'name'           => $faq['question'],
-                        'acceptedAnswer' => array(
-                            '@type' => 'Answer',
-                            'text'  => $faq['answer'],
-                        ),
-                    );
-                },
-                $faqs
-            ),
-        );
+    $faq_block = dandt_faq_schema_block( dandt_extract_faqs( $post->post_content ) );
+    if ( $faq_block ) {
+        $blocks[] = $faq_block;
     }
 
     return $blocks;
 }
+
+/**
+ * FAQPage schema for any other singular content that happens to use the
+ * same "D&T: FAQ Item" <details>/<summary> block (location pages, blog
+ * posts, regular Pages) - the block pattern itself is generic and isn't
+ * restricted to service pages, so the schema that should come with it
+ * shouldn't be either. Service pages already get this via
+ * dandt_service_schema() above, called explicitly from single-service.php,
+ * so they're excluded here to avoid printing the same FAQPage block twice.
+ *
+ * Reads the queried post directly rather than the_content()/global $post:
+ * wp_head() fires before the template's own loop calls the_post(), so the
+ * usual template tags aren't reliably set up yet at this point.
+ */
+function dandt_output_faq_schema_for_singular() {
+    if ( ! is_singular() || is_singular( 'service' ) ) {
+        return;
+    }
+
+    $post = get_queried_object();
+    if ( ! ( $post instanceof WP_Post ) ) {
+        return;
+    }
+
+    $faq_block = dandt_faq_schema_block( dandt_extract_faqs( $post->post_content ) );
+    if ( ! $faq_block ) {
+        return;
+    }
+
+    echo '<script type="application/ld+json">' . wp_json_encode( $faq_block ) . '</script>' . "\n";
+}
+add_action( 'wp_head', 'dandt_output_faq_schema_for_singular' );
