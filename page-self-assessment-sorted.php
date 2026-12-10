@@ -156,6 +156,72 @@ get_header();
     </div>
 </section>
 
+<?php
+/*
+ * Feature-by-feature breakdown of the two tiers above. A table (not a
+ * third copy of the same bullet lists) is deliberate here - it's the one
+ * place a visitor comparing Standard against Complex can see both side by
+ * side rather than scrolling between two separate cards.
+ */
+$dandt_sa_compare_rows = array(
+    array( __( 'Self Assessment prepared and filed with HMRC', 'dandt-theme' ), true, true ),
+    array( __( 'Direct access to your accountant - no call centres', 'dandt-theme' ), true, true ),
+    array( __( 'Plain English explanation of your return', 'dandt-theme' ), true, true ),
+    array( __( 'Free initial consultation', 'dandt-theme' ), true, true ),
+    array( __( "We tell you what you owe within 48 hours", 'dandt-theme' ), true, true ),
+    array( __( 'Single income source (employed, sole trader, or one rental property)', 'dandt-theme' ), true, false ),
+    array( __( 'Multiple income sources or rental properties', 'dandt-theme' ), false, true ),
+    array( __( 'Capital gains calculations', 'dandt-theme' ), false, true ),
+    array( __( 'High-earner and dividend tax calculations', 'dandt-theme' ), false, true ),
+);
+?>
+<section class="dandt-section-tight">
+    <div class="dandt-container">
+        <div class="dandt-section-head dandt-reveal">
+            <h2 class="dandt-h2"><?php esc_html_e( "Here's everything that's included", 'dandt-theme' ); ?></h2>
+            <p class="dandt-body"><?php esc_html_e( 'Both plans are prepared and filed by your dedicated chartered accountant.', 'dandt-theme' ); ?></p>
+        </div>
+        <div class="dandt-sa-compare-wrap dandt-reveal">
+            <table class="dandt-sa-compare">
+                <thead>
+                    <tr>
+                        <th scope="col"><span class="dandt-visually-hidden"><?php esc_html_e( 'Feature', 'dandt-theme' ); ?></span></th>
+                        <th scope="col">
+                            <?php esc_html_e( 'Standard', 'dandt-theme' ); ?>
+                            <span class="dandt-sa-compare-price">£149</span>
+                        </th>
+                        <th scope="col">
+                            <?php esc_html_e( 'Complex', 'dandt-theme' ); ?>
+                            <span class="dandt-sa-compare-price">£299</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ( $dandt_sa_compare_rows as $dandt_row ) : ?>
+                        <tr>
+                            <th scope="row"><?php echo esc_html( $dandt_row[0] ); ?></th>
+                            <?php foreach ( array( $dandt_row[1], $dandt_row[2] ) as $dandt_included ) : ?>
+                                <td>
+                                    <?php if ( $dandt_included ) : ?>
+                                        <span class="dandt-sa-compare-check"><?php dandt_icon( 'check' ); ?></span>
+                                        <span class="dandt-visually-hidden"><?php esc_html_e( 'Included', 'dandt-theme' ); ?></span>
+                                    <?php else : ?>
+                                        <span class="dandt-sa-compare-dash" aria-hidden="true">&ndash;</span>
+                                        <span class="dandt-visually-hidden"><?php esc_html_e( 'Not included', 'dandt-theme' ); ?></span>
+                                    <?php endif; ?>
+                                </td>
+                            <?php endforeach; ?>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+        <div class="dandt-sa-compare-cta">
+            <a class="dandt-btn dandt-btn-primary" href="<?php echo esc_url( home_url( '/book-a-consultation/' ) ); ?>"><?php esc_html_e( 'Book a Free Consultation', 'dandt-theme' ); ?></a>
+        </div>
+    </div>
+</section>
+
 <section class="dandt-section-tight">
     <div class="dandt-container">
         <div class="dandt-section-head dandt-reveal">

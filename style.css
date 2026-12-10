@@ -1797,6 +1797,52 @@ h1, h2, h3, h4, p { margin: 0; }
     font-size: 0.9rem;
 }
 
+/* Feature comparison table - its own overflow-x container so the table
+   scrolls horizontally on narrow screens instead of squeezing illegibly. */
+.dandt-sa-compare-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+.dandt-sa-compare {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    background: var(--surface);
+}
+.dandt-sa-compare th,
+.dandt-sa-compare td {
+    padding: 0.9rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+.dandt-sa-compare thead th {
+    background: var(--paper);
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-align: center;
+    white-space: nowrap;
+}
+.dandt-sa-compare-price {
+    display: block;
+    color: var(--accent-ink);
+    font-size: 1.05rem;
+    margin-top: 0.15rem;
+}
+.dandt-sa-compare tbody th {
+    text-align: left;
+    font-weight: 400;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+}
+.dandt-sa-compare td { text-align: center; }
+.dandt-sa-compare-check { color: var(--accent); display: inline-flex; }
+.dandt-sa-compare-check svg { width: 20px; height: 20px; }
+.dandt-sa-compare-dash { color: var(--ink-soft); font-weight: 700; }
+.dandt-sa-compare tbody tr:last-child th,
+.dandt-sa-compare tbody tr:last-child td { border-bottom: none; }
+
+.dandt-sa-compare-cta { text-align: center; margin-top: 2rem; }
+
 .dandt-sa-faq { display: grid; gap: 0.75rem; max-width: 70ch; }
 .dandt-sa-faq-item {
     border: 1px solid var(--border);
